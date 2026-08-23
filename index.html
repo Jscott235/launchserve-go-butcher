@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Roy Blyth Family Butchers</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Roy Blyth">
+<meta name="theme-color" content="#1E3A1E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+:root{
+  --p:#1E3A1E;--p2:#162E16;
+  --red:#8B1A1A;--red-d:rgba(139,26,26,.1);
+  --gold:#C8952A;--gold-d:rgba(200,149,42,.12);
+  --bg:#F7F3EE;--bg2:#EDE8E0;--bdr:#D4C9BC;
+  --txt:#1A0F00;--txt2:#3D2A10;--mut:#7A6248;
+  --dk:#0C0A08;--dk1:#161210;--dk2:#1E1A16;--dkb:#2A2420;
+  --dkt:#F5EFE8;--dkm:#6A5A48;
+  --grn:#2D7A2D;--grn-d:rgba(45,122,45,.12);
+  --amb:#B8860B;--red2:#D93025;--red2-d:rgba(217,48,37,.12);
+}
+body{font-family:'DM Sans',system-ui,sans-serif;background:var(--bg);color:var(--txt);min-height:100vh;overflow-x:hidden;overscroll-behavior:none;-webkit-tap-highlight-color:transparent}
+input,select,textarea{font-size:16px;font-family:'DM Sans',system-ui,sans-serif}
+button{cursor:pointer;font-family:'DM Sans',system-ui,sans-serif}
+.screen{display:none;min-height:100vh;flex-direction:column}
+.screen.on{display:flex}
+.serif{font-family:'Playfair Display',Georgia,serif}
+
+/* ROLE */
+#roleScreen{align-items:center;justify-content:center;padding:40px 24px;background:var(--bg)}
+.role-wrap{width:100%;max-width:360px}
+.role-head{text-align:center;margin-bottom:32px}
+.role-logo{width:90px;height:90px;border-radius:50%;overflow:hidden;border:3px solid var(--gold);margin:0 auto 14px;background:var(--p);display:flex;align-items:center;justify-content:center}
+.role-logo img{width:100%;height:100%;object-fit:contain;padding:8px}
+.role-name{font-size:1.6rem;color:var(--p);font-weight:700;letter-spacing:-.01em}
+.role-name.serif{font-family:'Playfair Display',Georgia,serif;font-size:1.7rem}
+.role-tag{font-size:.68rem;color:var(--mut);margin-top:4px;letter-spacing:.08em;text-transform:uppercase}
+.role-est{display:inline-block;background:var(--gold-d);border:1px solid rgba(200,149,42,.25);color:var(--gold);border-radius:4px;padding:2px 10px;font-size:.62rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;margin-top:8px}
+.role-cards{margin-top:8px}
+.role-card{display:flex;align-items:center;width:100%;padding:16px 0;border:none;border-bottom:1px solid var(--bdr);background:none;text-align:left;gap:14px;min-height:44px}
+.role-card:first-child{border-top:1px solid var(--bdr)}
+.role-card:active{opacity:.6}
+.rc-icon{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0}
+.rc-info{flex:1}
+.rc-name{font-size:.95rem;font-weight:600;color:var(--txt)}
+.rc-desc{font-size:.76rem;color:var(--mut);margin-top:2px}
+.rc-arr{color:var(--bdr);font-size:1.1rem}
+.powered{margin-top:28px;text-align:center}
+.powered-label{font-size:.6rem;color:var(--mut);text-transform:uppercase;letter-spacing:.1em;margin-bottom:5px}
+.powered-brand{font-size:.88rem;font-weight:700;color:var(--p)}
+.powered-brand span{color:var(--gold)}
+
+/* TOP BAR */
+.top-bar{background:var(--p);padding:0 20px;height:56px;display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:50}
+.tb-back{min-width:44px;height:44px;display:flex;align-items:center;justify-content:center;border:none;background:none;color:rgba(255,255,255,.8)}
+.tb-back svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tb-title{flex:1;font-size:.92rem;font-weight:600;color:#fff}
+.tb-basket{position:relative;min-width:44px;height:44px;display:flex;align-items:center;justify-content:center;border:none;background:none}
+.tb-basket svg{width:22px;height:22px;stroke:#fff;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.bcount{position:absolute;top:6px;right:4px;background:var(--gold);color:#000;border-radius:50%;width:17px;height:17px;font-size:.58rem;font-weight:700;display:flex;align-items:center;justify-content:center}
+
+/* LANDING */
+#landingView{background:var(--bg);display:none;flex-direction:column;min-height:100vh}
+#landingView.on{display:flex}
+.land-hero{background:var(--p);padding:44px 24px 32px;text-align:center;padding-top:calc(44px + env(safe-area-inset-top));position:relative;overflow:hidden}
+.land-hero::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")}
+.land-logo{width:88px;height:88px;border-radius:50%;overflow:hidden;border:3px solid var(--gold);margin:0 auto 14px;background:rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;position:relative;z-index:1}
+.land-logo img{width:100%;height:100%;object-fit:contain;padding:10px}
+.land-name{font-family:'Playfair Display',Georgia,serif;font-size:2rem;color:#fff;letter-spacing:-.01em;margin-bottom:3px;position:relative;z-index:1}
+.land-tag{font-size:.68rem;color:rgba(255,255,255,.65);letter-spacing:.1em;text-transform:uppercase;position:relative;z-index:1}
+.land-est{display:inline-block;background:rgba(200,149,42,.2);border:1px solid rgba(200,149,42,.4);color:var(--gold);border-radius:20px;padding:3px 14px;font-size:.64rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;margin-top:10px;position:relative;z-index:1}
+.land-body{padding:28px 24px;flex:1;display:flex;flex-direction:column}
+.section-label{font-size:.64rem;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:var(--mut);margin-bottom:12px}
+.land-info-box{background:#fff;border:1.5px solid var(--bdr);border-radius:10px;padding:14px 16px;margin-bottom:20px}
+.li-row{display:flex;align-items:flex-start;gap:10px;font-size:.82rem;color:var(--mut)}
+.li-row+.li-row{margin-top:9px;padding-top:9px;border-top:1px solid var(--bdr)}
+.li-icon{font-size:1rem;width:20px;text-align:center;flex-shrink:0;margin-top:1px}
+.slot-label{font-size:.64rem;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:var(--mut);margin-bottom:10px}
+.date-scroll{display:flex;gap:8px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin-bottom:20px;padding-bottom:2px}
+.date-scroll::-webkit-scrollbar{display:none}
+.date-btn{flex-shrink:0;min-width:60px;padding:10px 8px;border:1.5px solid var(--bdr);border-radius:10px;background:#fff;text-align:center;min-height:44px;cursor:pointer}
+.date-btn.on{border-color:var(--p);background:var(--gold-d)}
+.date-day{font-size:.65rem;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--mut);margin-bottom:3px}
+.date-num{font-size:1.2rem;font-weight:700;color:var(--txt)}
+.date-btn.on .date-num{color:var(--p)}
+.date-btn.on .date-day{color:var(--p)}
+.time-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:20px}
+.time-btn{height:44px;border:1.5px solid var(--bdr);border-radius:8px;background:#fff;font-size:.78rem;font-weight:500;color:var(--txt2);min-height:44px}
+.time-btn.on{border-color:var(--p);background:var(--gold-d);color:var(--p);font-weight:700}
+.min-order-notice{background:var(--gold-d);border:1px solid rgba(200,149,42,.25);border-radius:6px;padding:10px 14px;font-size:.75rem;color:var(--amb);font-weight:500;margin-bottom:20px;display:flex;align-items:center;gap:8px}
+.btn-start{width:100%;height:56px;background:var(--p);color:#fff;border:none;border-radius:10px;font-size:1rem;font-weight:700;margin-top:auto;letter-spacing:.01em}
+.btn-start:active{opacity:.85}
+
+/* DETAILS */
+#detailsView{background:var(--bg);display:none;flex-direction:column;min-height:100vh}
+#detailsView.on{display:flex}
+.form-body{padding:24px;flex:1}
+.form-title{font-size:1.2rem;font-weight:700;color:var(--txt);margin-bottom:4px;letter-spacing:-.01em}
+.form-sub{font-size:.82rem;color:var(--mut);margin-bottom:22px;line-height:1.5}
+.slot-confirm{background:var(--p);color:#fff;border-radius:8px;padding:12px 16px;margin-bottom:20px;display:flex;align-items:center;gap:10px;font-size:.85rem;font-weight:600}
+.slot-icon{font-size:1.1rem}
+.field{margin-bottom:16px}
+.field label{display:block;font-size:.7rem;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--mut);margin-bottom:7px}
+.field input{width:100%;height:50px;border:1.5px solid var(--bdr);border-radius:8px;padding:0 14px;font-size:16px;color:var(--txt);background:#fff;outline:none}
+.field input:focus{border-color:var(--p)}
+.opt-in-wrap{display:flex;align-items:flex-start;gap:12px;padding:14px 16px;background:#fff;border:1.5px solid var(--bdr);border-radius:10px;margin-bottom:20px;cursor:pointer}
+.opt-check{width:22px;height:22px;border:2px solid var(--bdr);border-radius:5px;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;transition:all .15s;min-width:22px}
+.opt-check.on{background:var(--p);border-color:var(--p);color:#fff;font-size:.75rem;font-weight:700}
+.opt-text-head{font-size:.85rem;font-weight:600;color:var(--txt);margin-bottom:3px}
+.opt-text-body{font-size:.72rem;color:var(--mut);line-height:1.4}
+.form-foot{padding:16px 24px;padding-bottom:calc(16px + env(safe-area-inset-bottom));border-top:1px solid var(--bdr);background:#fff}
+
+/* MENU */
+#menuView{display:none;background:var(--bg)}
+#menuView.on{display:block}
+.menu-hdr{background:var(--p);padding:14px 20px}
+.mh-pill{display:inline-block;background:rgba(255,255,255,.15);border-radius:4px;padding:3px 10px;font-size:.66rem;font-weight:600;color:rgba(255,255,255,.9);letter-spacing:.06em;text-transform:uppercase;margin-bottom:8px}
+.mh-name{font-family:'Playfair Display',Georgia,serif;font-size:1.15rem;color:#fff;margin-bottom:2px}
+.mh-tag{font-size:.7rem;color:rgba(255,255,255,.65);letter-spacing:.05em;text-transform:uppercase}
+.cat-bar{display:flex;gap:8px;overflow-x:auto;padding:10px 20px;border-bottom:1px solid var(--bdr);background:var(--bg);-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.cat-bar::-webkit-scrollbar{display:none}
+.cat-pill{flex-shrink:0;padding:8px 16px;border-radius:20px;border:1.5px solid var(--bdr);background:none;font-size:.78rem;font-weight:500;color:var(--txt2);white-space:nowrap;min-height:44px}
+.cat-pill.on{background:var(--p);color:#fff;border-color:var(--p)}
+.menu-body{padding-bottom:40px}
+.menu-item{display:flex;align-items:flex-start;padding:14px 20px;border-bottom:1px solid var(--bdr);gap:12px;background:var(--bg);cursor:pointer}
+.menu-item:active{background:var(--bg2)}
+.mi-info{flex:1}
+.mi-name{font-size:.92rem;font-weight:600;color:var(--txt);margin-bottom:3px}
+.mi-desc{font-size:.74rem;color:var(--mut);line-height:1.4;margin-bottom:5px}
+.mi-price{font-size:.88rem;font-weight:700;color:var(--p)}
+.mi-badge{display:inline-block;background:var(--gold-d);border:1px solid rgba(200,149,42,.2);color:var(--amb);border-radius:3px;padding:1px 5px;font-size:.58rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;margin-left:4px}
+.mi-add{min-width:36px;height:36px;background:var(--p);color:#fff;border:none;border-radius:50%;font-size:1.2rem;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px}
+.mi-add:active{opacity:.7}
+
+/* ITEM MODAL */
+#itemModal{display:none;position:fixed;inset:0;z-index:200;background:var(--bg);overflow-y:auto;flex-direction:column}
+#itemModal.on{display:flex}
+.im-hdr{background:var(--p);padding:14px 20px;display:flex;align-items:center;justify-content:space-between}
+.im-cat{font-size:.66rem;font-weight:600;text-transform:uppercase;letter-spacing:.1em;color:rgba(255,255,255,.7)}
+.im-close{min-width:36px;height:36px;background:rgba(255,255,255,.15);border:none;border-radius:50%;color:#fff;font-size:1rem;display:flex;align-items:center;justify-content:center}
+.im-body{padding:24px;flex:1}
+.im-name{font-family:'Playfair Display',Georgia,serif;font-size:1.3rem;color:var(--txt);margin-bottom:6px}
+.im-desc{font-size:.85rem;color:var(--mut);line-height:1.6;margin-bottom:14px}
+.im-price{font-size:1.2rem;font-weight:700;color:var(--p);margin-bottom:22px}
+.ch-section{margin-bottom:18px}
+.ch-label{font-size:.76rem;font-weight:600;color:var(--txt);margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.ch-req{font-size:.62rem;color:var(--red);text-transform:uppercase;letter-spacing:.08em;font-weight:700}
+.ch-opt{font-size:.62rem;color:var(--mut);text-transform:uppercase;letter-spacing:.08em}
+.ch-grid{display:flex;flex-wrap:wrap;gap:8px}
+.ch-btn{padding:9px 16px;border:1.5px solid var(--bdr);border-radius:20px;background:#fff;font-size:.8rem;font-weight:500;color:var(--txt2);min-height:44px}
+.ch-btn.on{background:var(--p);color:#fff;border-color:var(--p)}
+.qty-row{display:flex;align-items:center;gap:14px;margin-bottom:20px}
+.qty-lbl{font-size:.82rem;color:var(--mut);flex:1}
+.qty-ctrl{display:flex;align-items:center;gap:14px}
+.qty-btn{min-width:44px;height:44px;border:1.5px solid var(--bdr);border-radius:50%;background:none;color:var(--txt);font-size:1.1rem;display:flex;align-items:center;justify-content:center}
+.qty-val{font-size:1rem;font-weight:600;min-width:24px;text-align:center}
+.note-lbl{font-size:.76rem;color:var(--mut);margin-bottom:8px}
+.note-inp{width:100%;height:72px;border:1.5px solid var(--bdr);border-radius:8px;padding:10px 14px;font-size:16px;background:var(--bg2);color:var(--txt);resize:none;outline:none}
+.note-inp:focus{border-color:var(--p)}
+.im-foot{padding:16px 20px;padding-bottom:calc(16px + env(safe-area-inset-bottom));border-top:1px solid var(--bdr)}
+.btn-add{width:100%;height:52px;background:var(--p);color:#fff;border:none;border-radius:8px;font-size:.92rem;font-weight:700}
+.btn-add:active{opacity:.8}
+@media(min-width:768px){#itemModal{inset:auto;top:50%;left:50%;transform:translate(-50%,-50%);max-width:480px;width:90%;max-height:90vh;border-radius:12px;border:1px solid var(--bdr);box-shadow:0 20px 60px rgba(0,0,0,.15)}}
+
+/* BASKET */
+#basketView{display:none;background:var(--bg)}
+#basketView.on{display:block}
+.basket-empty{text-align:center;padding:80px 24px}
+.be-title{font-size:1rem;font-weight:600;color:var(--txt);margin-bottom:6px}
+.be-sub{font-size:.82rem;color:var(--mut)}
+.bslot-tag{display:flex;align-items:center;gap:8px;margin:16px 20px 0;background:var(--p);border-radius:8px;padding:10px 14px;font-size:.78rem;color:#fff;font-weight:600}
+.basket-item{display:flex;align-items:center;padding:14px 20px;border-bottom:1px solid var(--bdr);gap:12px}
+.bi-info{flex:1}
+.bi-name{font-size:.88rem;font-weight:600;color:var(--txt)}
+.bi-note{font-size:.72rem;color:var(--mut);margin-top:2px}
+.bi-price{font-size:.88rem;font-weight:700;color:var(--p)}
+.bi-rm{min-width:32px;height:32px;border:1.5px solid var(--bdr);border-radius:50%;background:none;color:var(--mut);font-size:.78rem;display:flex;align-items:center;justify-content:center}
+.basket-summary{margin:16px 20px;border:1.5px solid var(--bdr);border-radius:8px;overflow:hidden;background:#fff}
+.bs-row{display:flex;justify-content:space-between;padding:12px 16px;font-size:.82rem;color:var(--mut);border-bottom:1px solid var(--bdr)}
+.bs-row.tot{font-size:.92rem;font-weight:700;color:var(--txt);border-bottom:none}
+.basket-cta{padding:16px 20px 32px}
+.min-warn{background:var(--red-d);border:1px solid rgba(139,26,26,.2);border-radius:6px;padding:10px 14px;font-size:.75rem;color:var(--red);font-weight:500;margin:0 20px 12px;display:none}
+.min-warn.on{display:block}
+
+/* PAY */
+#payView{display:none;background:var(--bg);flex-direction:column;min-height:100vh}
+#payView.on{display:flex}
+.pay-body{padding:24px;flex:1}
+.pay-title{font-size:1.25rem;font-weight:700;color:var(--txt);margin-bottom:6px;letter-spacing:-.01em}
+.pay-sub{font-size:.82rem;color:var(--mut);margin-bottom:22px;line-height:1.5}
+.pay-summary-card{background:#fff;border:1.5px solid var(--bdr);border-radius:10px;padding:18px;margin-bottom:16px}
+.psc-label{font-size:.64rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--mut);margin-bottom:12px}
+.psc-row{display:flex;align-items:flex-start;gap:10px;margin-bottom:8px;font-size:.82rem;color:var(--txt)}
+.psc-row:last-child{margin-bottom:0}
+.psc-icon{font-size:1rem;width:22px;text-align:center;flex-shrink:0;margin-top:1px}
+.stripe-card{background:#fff;border:1.5px solid var(--bdr);border-radius:10px;padding:18px;margin-bottom:16px}
+.stripe-hdr{display:flex;align-items:center;gap:10px;margin-bottom:16px}
+.stripe-badge{font-size:.65rem;font-weight:700;letter-spacing:.04em;color:#635BFF;background:rgba(99,91,255,.08);border-radius:4px;padding:3px 8px}
+.stripe-secure{font-size:.68rem;color:var(--mut)}
+.s-field{margin-bottom:12px}
+.s-field label{display:block;font-size:.68rem;color:var(--mut);margin-bottom:5px;font-weight:500}
+.s-field input{width:100%;height:46px;border:1.5px solid var(--bdr);border-radius:6px;padding:0 12px;font-size:16px;color:var(--txt);background:#fff;outline:none}
+.s-field input:focus{border-color:#635BFF}
+.s-row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pay-foot{padding:16px 20px;padding-bottom:calc(16px + env(safe-area-inset-bottom));border-top:1px solid var(--bdr);background:#fff;display:flex;align-items:center;gap:14px}
+.pf-total .pf-label{font-size:.7rem;color:var(--mut)}
+.pf-total .pf-val{font-size:1.2rem;font-weight:700;color:var(--txt)}
+.btn-place{flex:1;height:52px;background:var(--p);color:#fff;border:none;border-radius:8px;font-size:.92rem;font-weight:700;min-height:44px}
+.btn-place:active{opacity:.8}
+
+/* CONFIRM */
+#confirmView{display:none;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;padding:40px 24px;text-align:center;background:var(--bg)}
+#confirmView.on{display:flex}
+.cv-icon{width:64px;height:64px;border-radius:50%;background:var(--grn-d);border:2px solid var(--grn);display:flex;align-items:center;justify-content:center;margin:0 auto 20px}
+.cv-icon svg{width:28px;height:28px;stroke:var(--grn);fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.cv-title{font-family:'Playfair Display',Georgia,serif;font-size:1.6rem;color:var(--txt);margin-bottom:8px}
+.cv-sub{font-size:.85rem;color:var(--mut);margin-bottom:28px;line-height:1.6;max-width:280px}
+.cv-cards{display:flex;gap:10px;margin-bottom:20px;width:100%;max-width:320px}
+.cv-card{flex:1;background:#fff;border:1.5px solid var(--bdr);border-radius:10px;padding:16px 10px;text-align:center}
+.cv-card-lbl{font-size:.62rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--mut);margin-bottom:6px}
+.cv-card-val{font-size:1.2rem;font-weight:800;color:var(--p);letter-spacing:-.01em;line-height:1.2}
+.cv-card-sub{font-size:.68rem;color:var(--mut);margin-top:4px}
+.cv-addr{font-size:.78rem;color:var(--mut);margin-bottom:24px;max-width:260px;line-height:1.5}
+.btn-new{height:52px;width:200px;background:var(--p);color:#fff;border:none;border-radius:8px;font-size:.92rem;font-weight:700}
+
+/* DARK STATION */
+.station-app{background:var(--dk);flex-direction:column}
+.st-bar{background:var(--dk1);padding:14px 20px;padding-top:calc(14px + env(safe-area-inset-top));border-bottom:1px solid var(--dkb);display:flex;align-items:center;justify-content:space-between;gap:12px}
+.st-brand{font-size:.85rem;font-weight:700;color:var(--dkt)}
+.st-brand .hi{color:var(--gold)}
+.st-right{display:flex;align-items:center;gap:10px}
+.st-badge{background:var(--gold);color:#000;border-radius:4px;padding:3px 10px;font-size:.68rem;font-weight:700;letter-spacing:.05em}
+.st-badge.zero{background:var(--dk2);color:var(--dkm)}
+.wait-bar{background:var(--dk2);border-bottom:1px solid var(--dkb);padding:8px 20px;font-size:.72rem;color:var(--dkm)}
+.st-grid{flex:1;overflow-y:auto;padding:14px;display:grid;gap:10px}
+@media(min-width:600px){.st-grid{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:900px){.st-grid{grid-template-columns:repeat(3,1fr)}}
+.st-empty{color:var(--dkm);padding:60px 24px;text-align:center;font-size:.85rem;grid-column:1/-1}
+
+/* ORDER CARD */
+.order-card{background:var(--dk1);border-radius:8px;padding:14px;border-left:4px solid var(--gold);transition:border-color .3s}
+.order-card.ready{border-left-color:var(--grn)}
+.oc-head{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px}
+.oc-ref{font-size:1rem;font-weight:700;color:var(--dkt)}
+.oc-slot{display:inline-block;background:rgba(200,149,42,.15);color:var(--gold);border-radius:4px;padding:2px 7px;font-size:.62rem;font-weight:700;letter-spacing:.06em;margin-top:2px}
+.oc-timer{font-size:.82rem;font-weight:700;color:var(--gold)}
+.oc-cust{background:var(--dk2);border-radius:5px;padding:7px 10px;font-size:.72rem;color:var(--dkm);margin-bottom:8px}
+.oc-cust strong{color:var(--dkt)}
+.oc-items{list-style:none;margin-bottom:10px}
+.oc-items li{font-size:.8rem;color:#bbb;padding:4px 0;border-bottom:1px solid var(--dkb);display:flex;justify-content:space-between}
+.oc-items li:last-child{border-bottom:none}
+.oc-total{font-size:.85rem;font-weight:600;color:var(--dkt);text-align:right;margin-bottom:10px}
+.oc-actions{display:flex;gap:8px}
+.oc-btn{flex:1;height:44px;border:none;border-radius:6px;font-size:.78rem;font-weight:600;min-height:44px}
+.oc-btn:active{opacity:.8}
+.btn-ready{background:var(--gold);color:#000}
+.btn-done{background:var(--dk2);color:var(--dkm)}
+
+/* ADMIN */
+#adminApp{background:var(--dk);flex-direction:column}
+.admin-nav{display:flex;background:var(--dk1);border-bottom:1px solid var(--dkb)}
+.an-tab{flex:1;height:48px;border:none;background:none;color:var(--dkm);font-size:.78rem;font-weight:500;border-bottom:2px solid transparent;min-height:44px}
+.an-tab.on{color:var(--gold);border-bottom-color:var(--gold)}
+.admin-body{flex:1;overflow-y:auto;padding:16px}
+.stat-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:16px}
+.stat-card{background:var(--dk1);border:1px solid var(--dkb);border-radius:8px;padding:14px}
+.sc-val{font-size:1.6rem;font-weight:700;color:var(--gold);letter-spacing:-.02em}
+.sc-lbl{font-size:.64rem;color:var(--dkm);margin-top:3px;text-transform:uppercase;letter-spacing:.07em}
+.slot-group{margin-bottom:16px}
+.sg-header{font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--gold);margin-bottom:8px;padding-bottom:6px;border-bottom:1px solid var(--dkb)}
+.order-hist-item{background:var(--dk1);border:1px solid var(--dkb);border-radius:8px;padding:12px 14px;margin-bottom:6px}
+.oh-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}
+.oh-ref{font-size:.82rem;font-weight:600;color:var(--dkt)}
+.oh-time{font-size:.7rem;color:var(--dkm)}
+.oh-detail{font-size:.75rem;color:var(--dkm);margin-top:2px}
+.oh-tags{margin-top:5px;display:flex;gap:4px}
+.oh-tag{display:inline-block;border-radius:4px;padding:2px 8px;font-size:.62rem;font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+.oh-tag.active{background:rgba(200,149,42,.1);color:var(--gold)}
+.oh-tag.completed{background:var(--grn-d);color:var(--grn)}
+.cust-item{background:var(--dk1);border:1px solid var(--dkb);border-radius:8px;padding:12px 14px;margin-bottom:6px}
+.ci-name{font-size:.88rem;font-weight:600;color:var(--dkt);margin-bottom:3px}
+.ci-detail{font-size:.74rem;color:var(--dkm);margin-bottom:4px}
+.ci-opt{display:inline-block;background:var(--grn-d);border-radius:4px;padding:2px 7px;font-size:.6rem;font-weight:700;color:var(--grn);text-transform:uppercase;letter-spacing:.06em}
+.mktg-locked{text-align:center;padding:60px 24px}
+.mktg-icon{font-size:3rem;margin-bottom:16px}
+.mktg-title{font-size:1.1rem;font-weight:700;color:var(--dkt);margin-bottom:8px}
+.mktg-desc{font-size:.82rem;color:var(--dkm);line-height:1.6;margin-bottom:20px;max-width:280px;margin-left:auto;margin-right:auto}
+.mktg-badge{display:inline-block;background:var(--gold-d);border:1px solid rgba(200,149,42,.3);color:var(--gold);border-radius:20px;padding:6px 20px;font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em}
+
+/* UTILS */
+.btn-full{width:100%;height:52px;background:var(--p);color:#fff;border:none;border-radius:8px;font-size:.92rem;font-weight:600;min-height:44px}
+.btn-full:active{opacity:.8}
+.sw-btn{position:fixed;bottom:28px;right:20px;z-index:999;background:var(--p);color:#fff;border:none;border-radius:20px;padding:10px 18px;font-size:.75rem;font-weight:600;display:none;letter-spacing:.01em;box-shadow:0 4px 16px rgba(30,58,30,.4)}
+.sw-btn.on{display:block}
+</style>
+</head>
+<body>
+
+<!-- ROLE SELECT -->
+<div class="screen on" id="roleScreen">
+  <div class="role-wrap">
+    <div class="role-head">
+      <div class="role-logo"><img src="https://static.wixstatic.com/media/8b3d80_9a7b8e702ea04d06a584420606710fe0~mv2.png" alt="Roy Blyth" onerror="this.style.display='none';this.parentElement.innerHTML='🥩'"></div>
+      <div class="role-name serif">Roy Blyth</div>
+      <div class="role-tag">Family Butchers · Hartlepool</div>
+      <div class="role-est">Est. 1972</div>
+    </div>
+    <div class="role-cards">
+      <button class="role-card" onclick="showCustomer()">
+        <div class="rc-icon" style="background:var(--gold-d)">🛒</div>
+        <div class="rc-info"><div class="rc-name">Pre-order online</div><div class="rc-desc">Order for collection — pick your slot</div></div>
+        <div class="rc-arr">›</div>
+      </button>
+      <button class="role-card" onclick="showKitchen()">
+        <div class="rc-icon" style="background:rgba(30,58,30,.08)">🔪</div>
+        <div class="rc-info"><div class="rc-name">Preparation view</div><div class="rc-desc">Today's orders ready to prep</div></div>
+        <div class="rc-arr">›</div>
+      </button>
+      <button class="role-card" onclick="showAdmin()">
+        <div class="rc-icon" style="background:rgba(200,149,42,.1)">⚙️</div>
+        <div class="rc-info"><div class="rc-name">Owner panel</div><div class="rc-desc">Orders, customers, marketing</div></div>
+        <div class="rc-arr">›</div>
+      </button>
+    </div>
+    <div class="powered"><div class="powered-label">Powered by</div><div class="powered-brand">LaunchServe <span>GO</span></div></div>
+  </div>
+</div>
+
+<!-- CUSTOMER APP -->
+<div class="screen" id="customerApp">
+  <div class="top-bar" id="custTopBar" style="display:none">
+    <button class="tb-back" onclick="custBack()"><svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg></button>
+    <div class="tb-title" id="tbTitle"></div>
+    <button class="tb-basket" onclick="goView('basketView')">
+      <svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+      <span class="bcount" id="bcount" style="display:none">0</span>
+    </button>
+  </div>
+
+  <!-- LANDING — slot picker -->
+  <div id="landingView" class="on">
+    <div class="land-hero">
+      <div class="land-logo"><img src="https://static.wixstatic.com/media/8b3d80_9a7b8e702ea04d06a584420606710fe0~mv2.png" alt="Roy Blyth" onerror="this.style.display='none';this.parentElement.innerHTML='🥩'"></div>
+      <div class="land-name">Roy Blyth</div>
+      <div class="land-tag">Family Butchers · Hartlepool</div>
+      <div class="land-est">Dry-Aged Steak · Home Reared Beef &amp; Lamb</div>
+    </div>
+    <div class="land-body">
+      <div class="slot-label">Choose your collection date</div>
+      <div class="date-scroll" id="dateScroll"></div>
+      <div class="slot-label">Choose your time slot</div>
+      <div class="time-grid" id="timeGrid"></div>
+      <div class="land-info-box">
+        <div class="li-row"><span class="li-icon">📍</span><span>388 Catcote Road, Hartlepool, TS25 2LS</span></div>
+        <div class="li-row"><span class="li-icon">🕐</span><span>Mon–Fri: 8am–5pm &nbsp;·&nbsp; Sat: 8am–3pm</span></div>
+        <div class="li-row"><span class="li-icon">📞</span><span>01429 222855</span></div>
+      </div>
+      <div class="min-order-notice">⚠️ Minimum order £10 for pre-orders</div>
+      <button class="btn-start" onclick="goDetails()">Continue →</button>
+    </div>
+  </div>
+
+  <!-- DETAILS -->
+  <div id="detailsView">
+    <div class="form-body">
+      <div class="form-title">Your details</div>
+      <div class="form-sub">We'll text you when your order is ready to collect.</div>
+      <div class="slot-confirm" id="slotConfirm"><span class="slot-icon">📅</span><span id="slotConfirmText">—</span></div>
+      <div class="field"><label>Your name</label><input type="text" id="custName" placeholder="First and last name" autocomplete="name"></div>
+      <div class="field"><label>Mobile number</label><input type="tel" id="custMobile" placeholder="07700 000000" autocomplete="tel"></div>
+      <div class="field"><label>Email <span style="font-weight:400;color:var(--mut)">(optional)</span></label><input type="email" id="custEmail" placeholder="your@email.com" autocomplete="email"></div>
+      <div class="opt-in-wrap" onclick="toggleOptIn()">
+        <div class="opt-check" id="optCheck"></div>
+        <div>
+          <div class="opt-text-head">📣 Exclusive deals &amp; new products</div>
+          <div class="opt-text-body">Get special offers, seasonal cuts, and new arrivals from Roy Blyth by text. Opt out any time by replying STOP.</div>
+        </div>
+      </div>
+    </div>
+    <div class="form-foot"><button class="btn-full" onclick="goMenu()">Browse menu →</button></div>
+  </div>
+
+  <!-- MENU -->
+  <div id="menuView">
+    <div class="menu-hdr">
+      <div class="mh-pill" id="menuPill">📅 Sat 8–9am</div>
+      <div class="mh-name">Roy Blyth</div>
+      <div class="mh-tag">FAMILY BUTCHERS · HARTLEPOOL</div>
+    </div>
+    <div class="cat-bar" id="catBar"></div>
+    <div class="menu-body" id="menuBody"></div>
+  </div>
+
+  <!-- BASKET -->
+  <div id="basketView">
+    <div class="basket-empty" id="bEmpty"><div class="be-title">Your basket is empty</div><div class="be-sub">Add items from the menu</div></div>
+    <div id="bWrap" style="display:none">
+      <div class="bslot-tag" id="bSlotTag">📅 —</div>
+      <div class="min-warn" id="minWarn">⚠️ Minimum order is £10 — please add more items</div>
+      <div id="bItems"></div>
+      <div class="basket-summary">
+        <div class="bs-row"><span>Subtotal</span><span id="bSub">£0.00</span></div>
+        <div class="bs-row tot"><span>Total</span><span id="bTot">£0.00</span></div>
+      </div>
+      <div class="basket-cta"><button class="btn-full" id="btnCheckout" onclick="tryCheckout()">Pay securely →</button></div>
+    </div>
+  </div>
+
+  <!-- PAY -->
+  <div id="payView">
+    <div class="pay-body">
+      <div class="pay-title">Secure payment</div>
+      <div class="pay-sub">Pay now to confirm your collection slot.</div>
+      <div class="pay-summary-card">
+        <div class="psc-label">Order summary</div>
+        <div class="psc-row"><span class="psc-icon">📅</span><span id="pSlotTxt">—</span></div>
+        <div class="psc-row"><span class="psc-icon">📍</span><span>388 Catcote Road, Hartlepool</span></div>
+        <div class="psc-row"><span class="psc-icon">👤</span><span id="pCustTxt">—</span></div>
+        <div class="psc-row"><span class="psc-icon">📱</span><span id="pMobTxt">—</span></div>
+      </div>
+      <div class="stripe-card">
+        <div class="stripe-hdr"><div class="stripe-badge">stripe</div><div class="stripe-secure">🔒 Encrypted &amp; secure</div></div>
+        <div class="s-field"><label>Card number</label><input type="text" placeholder="1234 5678 9012 3456" maxlength="19" oninput="fmtCard(this)"></div>
+        <div class="s-row2">
+          <div class="s-field"><label>Expiry</label><input type="text" placeholder="MM / YY" maxlength="7" oninput="fmtExp(this)"></div>
+          <div class="s-field"><label>CVC</label><input type="text" placeholder="•••" maxlength="3"></div>
+        </div>
+        <div class="s-field"><label>Name on card</label><input type="text" placeholder="As it appears on your card"></div>
+      </div>
+    </div>
+    <div class="pay-foot">
+      <div class="pf-total"><div class="pf-label">Total</div><div class="pf-val" id="pfTotal">£0.00</div></div>
+      <button class="btn-place" onclick="placeOrder()">Pay now →</button>
+    </div>
+  </div>
+
+  <!-- CONFIRM -->
+  <div id="confirmView">
+    <div class="cv-icon"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+    <div class="cv-title">Order confirmed!</div>
+    <div class="cv-sub" id="cvSub">Your order is confirmed. We'll have it ready for your slot.</div>
+    <div class="cv-cards">
+      <div class="cv-card"><div class="cv-card-lbl">Reference</div><div class="cv-card-val" id="cvRef">—</div><div class="cv-card-sub">Keep this safe</div></div>
+      <div class="cv-card"><div class="cv-card-lbl">Collection</div><div class="cv-card-val" id="cvSlot" style="font-size:.9rem">—</div><div class="cv-card-sub" id="cvDate">—</div></div>
+    </div>
+    <div class="cv-addr">📍 388 Catcote Road, Hartlepool, TS25 2LS<br>📞 01429 222855</div>
+    <button class="btn-new" onclick="resetCustomer()">New order</button>
+  </div>
+</div>
+
+<!-- ITEM MODAL -->
+<div id="itemModal">
+  <div class="im-hdr"><div class="im-cat" id="imCat"></div><button class="im-close" onclick="closeModal()">✕</button></div>
+  <div class="im-body">
+    <div class="im-name" id="imName"></div>
+    <div class="im-desc" id="imDesc"></div>
+    <div class="im-price" id="imPrice"></div>
+    <div id="imChoices"></div>
+    <div class="qty-row"><div class="qty-lbl">Quantity</div><div class="qty-ctrl"><button class="qty-btn" onclick="chgQty(-1)">−</button><div class="qty-val" id="qtyVal">1</div><button class="qty-btn" onclick="chgQty(1)">+</button></div></div>
+    <div class="note-lbl">Special requests (optional)</div>
+    <textarea class="note-inp" id="itemNote" placeholder="e.g. extra thick cut, bone in…"></textarea>
+  </div>
+  <div class="im-foot"><button class="btn-add" onclick="addToBasket()">Add to order · <span id="imTot"></span></button></div>
+</div>
+
+<!-- KITCHEN / PREP -->
+<div class="screen station-app" id="kitchenApp">
+  <div class="st-bar">
+    <div class="st-brand">Prep <span class="hi">View</span></div>
+    <div class="st-right"><div class="st-badge" id="kBadge">0 ORDERS</div><button class="st-sw" onclick="goRoles()">Switch view</button></div>
+  </div>
+  <div class="wait-bar">Today's pre-orders — <strong id="kWait" style="color:var(--dkt)">—</strong></div>
+  <div class="st-grid" id="kGrid"><div class="st-empty">No pre-orders yet</div></div>
+</div>
+
+<!-- ADMIN -->
+<div class="screen" id="adminApp" style="background:var(--dk);flex-direction:column">
+  <div class="st-bar">
+    <div class="st-brand">Owner <span class="hi">Panel</span></div>
+    <button class="st-sw" onclick="goRoles()">Switch view</button>
+  </div>
+  <div class="admin-nav">
+    <button class="an-tab on" onclick="adminTab('orders')">Orders</button>
+    <button class="an-tab" onclick="adminTab('customers')">Customers</button>
+    <button class="an-tab" onclick="adminTab('marketing')">Marketing</button>
+  </div>
+  <div class="admin-body" id="adminBody"></div>
+</div>
+
+<button class="sw-btn" id="swBtn" onclick="goRoles()">Switch view</button>
+
+<script>
+const SB_URL='https://coiwwbroycaznkmhevde.supabase.co';
+const SB_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImNvaXd3YnJveWNhem5rbWhldmRlIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODM5NzIwMjksImV4cCI6MjA5OTU0ODAyOX0.r-k8RjKqouqjekvEXSMKzJykKbtgpGLMZQXcXhAmRW8';
+const VENUE='roy-blyth';
+const MIN_ORDER=10;
+
+async function sbq(m,p,b){
+  const h={'apikey':SB_KEY,'Authorization':'Bearer '+SB_KEY,'Content-Type':'application/json'};
+  if(m==='POST')h['Prefer']='return=representation';
+  const r=await fetch(SB_URL+p,{method:m,headers:h,body:b?JSON.stringify(b):undefined});
+  if(r.status===204)return null;
+  const t=await r.text();return t?JSON.parse(t):null;
+}
+
+function playChime(){
+  try{const ctx=new(window.AudioContext||window.webkitAudioContext)();[[880,0],[1100,.12],[1320,.24]].forEach(([f,d])=>{const o=ctx.createOscillator(),g=ctx.createGain();o.connect(g);g.connect(ctx.destination);o.frequency.value=f;o.type='sine';g.gain.setValueAtTime(0,ctx.currentTime+d);g.gain.linearRampToValueAtTime(.4,ctx.currentTime+d+.02);g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+d+.5);o.start(ctx.currentTime+d);o.stop(ctx.currentTime+d+.5);});}catch(e){}
+}
+
+// MENU
+const CATS={
+  'Dry-Aged Beef':{items:[
+    {id:1,name:'Ribeye Steak',desc:'28-day dry-aged, beautifully marbled — our bestseller',price:18.00,badge:'Dry-Aged',choices:[{name:'Thickness',req:true,opts:['Standard (~3cm)','Thick cut (~4cm)','Extra thick (~5cm)']}]},
+    {id:2,name:'Sirloin Steak',desc:'28-day dry-aged sirloin, perfect balance of flavour and tenderness',price:16.00,badge:'Dry-Aged',choices:[{name:'Thickness',req:true,opts:['Standard (~3cm)','Thick cut (~4cm)']}]},
+    {id:3,name:'Fillet Steak',desc:'The most tender cut — 28-day dry-aged, melt-in-the-mouth',price:24.00,badge:'Dry-Aged'},
+    {id:4,name:'Rump Steak',desc:'Full-flavoured rump, great for the BBQ or pan',price:12.00},
+    {id:5,name:'Beef Mince 500g',desc:'Lean home-reared beef mince, ideal for bolognese or burgers',price:5.50},
+    {id:6,name:'Diced Beef 500g',desc:'Home-reared chuck steak, perfect for slow cooking',price:7.00},
+    {id:7,name:'Home-Burgers x4',desc:'Hand-pressed 6oz beef burgers, seasoned to our recipe',price:9.50},
+  ]},
+  'Lamb':{items:[
+    {id:10,name:'Leg of Lamb',desc:'Home-reared, bone-in — perfect for a Sunday roast',price:28.00,choices:[{name:'Size',req:true,opts:['Small (~1.5kg, 4 portions)','Medium (~2kg, 6 portions)','Large (~2.5kg, 8 portions)']}]},
+    {id:11,name:'Lamb Chops x4',desc:'Thick-cut loin chops, ideal for grilling or the BBQ',price:10.00},
+    {id:12,name:'Lamb Shoulder',desc:'Slow-roast shoulder, bone-in, naturally basted — stunning flavour',price:22.00},
+    {id:13,name:'Diced Lamb 500g',desc:'Great for lamb curry, tagine or Lancashire hotpot',price:7.50},
+    {id:14,name:'Lamb Mince 500g',desc:'Perfect for keema, shepherd\'s pie or koftas',price:6.00},
+  ]},
+  'Pork':{items:[
+    {id:20,name:'Pork Loin Steaks x2',desc:'Thick-cut loin, quick and easy — great with apple sauce',price:6.50},
+    {id:21,name:'Pork Belly Slices x4',desc:'Streaky pork belly, perfect for roasting or BBQ',price:7.00},
+    {id:22,name:'Spare Ribs',desc:'Full rack — ideal for slow smoking or oven roasting',price:12.00},
+    {id:23,name:'Pork Mince 500g',desc:'Ideal for sausage rolls, meatballs or stuffed peppers',price:4.50},
+    {id:24,name:'Rolled Pork Shoulder',desc:'Boned and rolled, crackling scored — Sunday roast ready',price:16.00},
+  ]},
+  'Poultry':{items:[
+    {id:30,name:'Whole Chicken',desc:'Free-range, corn-fed — full flavour, moist and golden',price:9.00,choices:[{name:'Size',req:true,opts:['Medium (~1.5kg)','Large (~2kg)','Extra Large (~2.5kg)']}]},
+    {id:31,name:'Chicken Breasts x2',desc:'Skinless, boneless, free-range — thick and juicy',price:6.50},
+    {id:32,name:'Chicken Thighs x4',desc:'Bone-in, skin-on — more flavour, less expensive',price:5.50},
+    {id:33,name:'Chicken Wings x8',desc:'Free-range, great for marinating and grilling',price:4.50},
+  ]},
+  'Sausages & Bacon':{items:[
+    {id:40,name:'Pork Sausages x6',desc:'Our own recipe — coarsely ground with herbs, proper banger',price:5.50},
+    {id:41,name:'Cumberland Sausages x4',desc:'Classic long coil, packed with black pepper and herbs',price:5.00},
+    {id:42,name:'Thick-Cut Back Bacon 300g',desc:'Dry-cured, hand-cut thick — the way bacon should be',price:4.50},
+    {id:43,name:'Streaky Bacon 300g',desc:'Dry-cured streaky, crispy and full of flavour',price:4.00},
+    {id:44,name:'Breakfast Pack',desc:'Sausages x6, back bacon 300g, eggs x6, black pudding x2',price:14.00},
+  ]},
+  'Deli & Pies':{items:[
+    {id:50,name:'Steak Pie',desc:'Slow-cooked beef in rich gravy, shortcrust pastry — serves 2',price:5.50},
+    {id:51,name:'Pork Pie',desc:'Hand-raised hot water pastry, traditionally seasoned',price:3.50},
+    {id:52,name:'Scotch Egg x2',desc:'Free-range egg, wrapped in our own pork sausage, breadcrumbed',price:4.00},
+    {id:53,name:'Chicken & Leek Pie',desc:'Free-range chicken and leek in cream sauce — serves 2',price:5.00},
+    {id:54,name:'Beef Dripping 250g',desc:'Pure rendered beef dripping — for roast potatoes or cooking',price:2.50},
+  ]},
+};
+
+// DATES & TIMES
+const DAYS=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+const MONTHS=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const SLOTS=['8–9am','9–10am','10–11am','11–12pm','12–1pm','1–2pm','2–3pm'];
+
+let selDate=null,selSlot=null;
+function buildDates(){
+  const scroll=document.getElementById('dateScroll');scroll.innerHTML='';
+  const today=new Date();
+  for(let i=1;i<=9;i++){
+    const d=new Date(today);d.setDate(today.getDate()+i);
+    if(d.getDay()===0)continue; // no Sundays
+    const btn=document.createElement('button');btn.className='date-btn';
+    btn.dataset.date=d.toDateString();
+    btn.innerHTML='<div class="date-day">'+DAYS[d.getDay()]+'</div><div class="date-num">'+d.getDate()+'</div>';
+    btn.onclick=()=>{selDate=d;document.querySelectorAll('.date-btn').forEach(b=>b.classList.remove('on'));btn.classList.add('on');buildSlots(d.getDay());};
+    scroll.appendChild(btn);
+  }
+}
+function buildSlots(dayOfWeek){
+  const grid=document.getElementById('timeGrid');grid.innerHTML='';
+  const maxSlot=dayOfWeek===6?5:6; // Sat closes 3pm = last slot 2-3am
+  for(let i=0;i<=maxSlot;i++){
+    const btn=document.createElement('button');btn.className='time-btn';btn.textContent=SLOTS[i];
+    btn.onclick=()=>{selSlot=SLOTS[i];document.querySelectorAll('.time-btn').forEach(b=>b.classList.remove('on'));btn.classList.add('on');};
+    grid.appendChild(btn);
+  }
+}
+
+// STATE
+let optIn=false;
+let cust={name:'',mobile:'',email:''};
+let basket=[],curItem=null,curQty=1,curChoices=[],curCat='Dry-Aged Beef';
+let stChannel=null;
+
+function goRoles(){if(stChannel){clearInterval(stChannel);stChannel=null;}setScreen('roleScreen');}
+function showCustomer(){setScreen('customerApp');goView('landingView');}
+function showKitchen(){setScreen('kitchenApp');loadStation();}
+function showAdmin(){setScreen('adminApp');loadAdminTab('orders');}
+
+function setScreen(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('on'));
+  document.getElementById(id).classList.add('on');
+  document.getElementById('swBtn').className='sw-btn'+(id!=='roleScreen'?' on':'');
+}
+
+const VIEWS=['landingView','detailsView','menuView','basketView','payView','confirmView'];
+function goView(id){
+  VIEWS.forEach(v=>document.getElementById(v).classList.remove('on'));
+  document.getElementById(id).classList.add('on');
+  const bar=document.getElementById('custTopBar');
+  const noBar=['landingView','confirmView'];
+  bar.style.display=noBar.includes(id)?'none':'flex';
+  const titles={detailsView:'Your details',menuView:'Menu',basketView:'Your order',payView:'Payment'};
+  if(titles[id])document.getElementById('tbTitle').textContent=titles[id];
+  updateCount();
+}
+
+function custBack(){
+  const cur=VIEWS.find(v=>document.getElementById(v).classList.contains('on'));
+  const i=VIEWS.indexOf(cur);if(i>0)goView(VIEWS[i-1]);
+}
+
+function slotStr(){
+  if(!selDate||!selSlot)return null;
+  return DAYS[selDate.getDay()]+' '+selDate.getDate()+' '+MONTHS[selDate.getMonth()]+' · '+selSlot;
+}
+
+function goDetails(){
+  if(!selDate){alert('Please select a collection date');return;}
+  if(!selSlot){alert('Please select a time slot');return;}
+  const ss=slotStr();
+  document.getElementById('slotConfirmText').textContent='Collection: '+ss;
+  document.getElementById('menuPill').textContent='📅 '+ss;
+  document.getElementById('bSlotTag').textContent='📅 '+ss;
+  document.getElementById('pSlotTxt').textContent=ss;
+  document.getElementById('cvSlot').textContent=selSlot;
+  document.getElementById('cvDate').textContent=DAYS[selDate.getDay()]+' '+selDate.getDate()+' '+MONTHS[selDate.getMonth()];
+  goView('detailsView');
+}
+
+function toggleOptIn(){optIn=!optIn;const c=document.getElementById('optCheck');c.classList.toggle('on',optIn);c.textContent=optIn?'✓':'';}
+
+function goMenu(){
+  const name=document.getElementById('custName').value.trim();
+  const mob=document.getElementById('custMobile').value.trim();
+  if(!name){document.getElementById('custName').style.borderColor='var(--red2)';document.getElementById('custName').focus();return;}
+  if(!mob){document.getElementById('custMobile').style.borderColor='var(--red2)';document.getElementById('custMobile').focus();return;}
+  cust={name,mobile:mob,email:document.getElementById('custEmail').value.trim()};
+  document.getElementById('pCustTxt').textContent=cust.name;
+  document.getElementById('pMobTxt').textContent=cust.mobile;
+  renderMenu();goView('menuView');
+}
+
+function renderMenu(){
+  const bar=document.getElementById('catBar');bar.innerHTML='';
+  Object.keys(CATS).forEach(cat=>{
+    const btn=document.createElement('button');btn.className='cat-pill'+(cat===curCat?' on':'');
+    btn.textContent=cat;btn.onclick=()=>{curCat=cat;renderMenu();};bar.appendChild(btn);
+  });
+  const body=document.getElementById('menuBody');body.innerHTML='';
+  CATS[curCat].items.forEach(item=>{
+    const div=document.createElement('div');div.className='menu-item';
+    div.innerHTML='<div class="mi-info"><div class="mi-name">'+item.name+(item.badge?'<span class="mi-badge">'+item.badge+'</span>':'')+'</div>'+(item.desc?'<div class="mi-desc">'+item.desc+'</div>':'')+'<div class="mi-price">£'+item.price.toFixed(2)+'</div></div>'+'<button class="mi-add" onclick="openItem('+item.id+',event)">+</button>';
+    body.appendChild(div);
+  });
+}
+
+function openItem(id,e){
+  e&&e.stopPropagation();
+  const item=Object.values(CATS).flatMap(c=>c.items).find(i=>i.id===id);
+  const cat=Object.entries(CATS).find(([k,v])=>v.items.find(i=>i.id===id))[0];
+  curItem=item;curQty=1;curChoices=[];
+  document.getElementById('imCat').textContent=cat;
+  document.getElementById('imName').textContent=item.name;
+  document.getElementById('imDesc').textContent=item.desc||'';
+  document.getElementById('imPrice').textContent='£'+item.price.toFixed(2);
+  document.getElementById('qtyVal').textContent=1;
+  document.getElementById('imTot').textContent='£'+item.price.toFixed(2);
+  document.getElementById('itemNote').value='';
+  const cd=document.getElementById('imChoices');cd.innerHTML='';
+  if(item.choices){
+    item.choices.forEach((ch,ci)=>{
+      curChoices.push(null);
+      const sec=document.createElement('div');sec.className='ch-section';
+      const lbl=document.createElement('div');lbl.className='ch-label';
+      lbl.innerHTML=ch.name+(ch.req?'<span class="ch-req">Required</span>':'<span class="ch-opt">Optional</span>');
+      sec.appendChild(lbl);
+      const grid=document.createElement('div');grid.className='ch-grid';
+      ch.opts.forEach(opt=>{
+        const btn=document.createElement('button');btn.className='ch-btn';btn.textContent=opt;
+        btn.onclick=()=>{curChoices[ci]=opt;sec.querySelectorAll('.ch-btn').forEach(b=>b.classList.remove('on'));btn.classList.add('on');updImTot();};
+        grid.appendChild(btn);
+      });
+      sec.appendChild(grid);cd.appendChild(sec);
+    });
+  }
+  document.getElementById('itemModal').classList.add('on');
+}
+
+function updImTot(){document.getElementById('imTot').textContent='£'+(curItem.price*curQty).toFixed(2);}
+function closeModal(){document.getElementById('itemModal').classList.remove('on');}
+function chgQty(d){curQty=Math.max(1,curQty+d);document.getElementById('qtyVal').textContent=curQty;updImTot();}
+
+function addToBasket(){
+  if(curItem.choices){for(let i=0;i<curItem.choices.length;i++){if(curItem.choices[i].req&&curChoices[i]===null){alert('Please select: '+curItem.choices[i].name);return;}}}
+  const cn=curItem.choices?curItem.choices.map((c,i)=>curChoices[i]?curChoices[i]:null).filter(Boolean).join(', '):'';
+  const un=document.getElementById('itemNote').value.trim();
+  const note=[cn,un].filter(Boolean).join(' · ');
+  basket.push({...curItem,qty:curQty,note,uid:Date.now()});
+  closeModal();updateCount();
+}
+
+function updateCount(){
+  const t=basket.reduce((s,i)=>s+i.qty,0);
+  const c=document.getElementById('bcount');c.textContent=t;c.style.display=t?'flex':'none';
+  renderBasket();
+}
+
+function renderBasket(){
+  const empty=document.getElementById('bEmpty'),wrap=document.getElementById('bWrap');
+  if(!basket.length){empty.style.display='block';wrap.style.display='none';return;}
+  empty.style.display='none';wrap.style.display='block';
+  const list=document.getElementById('bItems');list.innerHTML='';
+  let sub=0;
+  basket.forEach(item=>{
+    sub+=item.price*item.qty;
+    const div=document.createElement('div');div.className='basket-item';
+    div.innerHTML='<div class="bi-info"><div class="bi-name">'+item.qty+'× '+item.name+'</div>'+(item.note?'<div class="bi-note">'+item.note+'</div>':'')+'</div><div class="bi-price">£'+(item.price*item.qty).toFixed(2)+'</div><button class="bi-rm" onclick="rmItem('+item.uid+')">✕</button>';
+    list.appendChild(div);
+  });
+  document.getElementById('bSub').textContent='£'+sub.toFixed(2);
+  document.getElementById('bTot').textContent='£'+sub.toFixed(2);
+  document.getElementById('pfTotal').textContent='£'+sub.toFixed(2);
+  const minWarn=document.getElementById('minWarn');
+  minWarn.classList.toggle('on',sub<MIN_ORDER);
+}
+
+function rmItem(uid){basket=basket.filter(i=>i.uid!==uid);updateCount();}
+
+function tryCheckout(){
+  const sub=basket.reduce((s,i)=>s+i.price*i.qty,0);
+  if(sub<MIN_ORDER){document.getElementById('minWarn').classList.add('on');return;}
+  goView('payView');
+}
+
+function fmtCard(el){let v=el.value.replace(/\D/g,'').substring(0,16);el.value=v.replace(/(.{4})/g,'$1 ').trim();}
+function fmtExp(el){let v=el.value.replace(/\D/g,'').substring(0,4);if(v.length>=2)v=v.substring(0,2)+' / '+v.substring(2);el.value=v;}
+
+async function placeOrder(){
+  const ref='RB'+Math.floor(Math.random()*9000+1000);
+  const sub=basket.reduce((s,i)=>s+i.price*i.qty,0);
+  const items=basket.map(i=>({n:i.name+(i.note?' ('+i.note+')':''),q:i.qty,price:i.price}));
+  const ss=slotStr();
+  try{
+    await sbq('POST','/rest/v1/go_orders',{
+      id:ref,venue:VENUE,order_type:'collection',
+      customer_name:cust.name,customer_mobile:cust.mobile,
+      customer_email:cust.email||null,
+      delivery_address:ss,
+      items,total:sub,delivery_fee:0,
+      marketing_opt_in:optIn,status:'active'
+    });
+  }catch(e){console.error('Order save failed',e);}
+  document.getElementById('cvRef').textContent=ref;
+  document.getElementById('cvSub').textContent='We\'ll have your order ready for '+ss+'. We\'ll text '+cust.mobile+' when it\'s prepared.';
+  basket=[];updateCount();goView('confirmView');
+}
+
+function resetCustomer(){
+  goRoles();
+  ['custName','custMobile','custEmail'].forEach(id=>document.getElementById(id).value='');
+  optIn=false;document.getElementById('optCheck').classList.remove('on');document.getElementById('optCheck').textContent='';
+  selDate=null;selSlot=null;
+  document.querySelectorAll('.date-btn,.time-btn').forEach(b=>b.classList.remove('on'));
+}
+
+// KITCHEN / PREP
+function loadStation(){
+  if(stChannel){clearInterval(stChannel);stChannel=null;}
+  const seen=new Set();let first=true;
+  async function render(){
+    const today=new Date();today.setHours(0,0,0,0);
+    const data=await sbq('GET','/rest/v1/go_orders?venue=eq.'+VENUE+'&status=in.(active,ready)&order=created_at.asc&select=*',null)||[];
+    if(!first)data.forEach(o=>{if(!seen.has(o.id))playChime();});
+    first=false;data.forEach(o=>seen.add(o.id));
+    const grid=document.getElementById('kGrid');grid.innerHTML='';
+    const badge=document.getElementById('kBadge');badge.textContent=data.length+' ORDERS';badge.className='st-badge'+(data.length===0?' zero':'');
+    document.getElementById('kWait').textContent=data.length+' pre-orders today';
+    if(!data.length){grid.innerHTML='<div class="st-empty">No pre-orders — all clear 🎉</div>';return;}
+    data.forEach(o=>{
+      let items=o.items;if(typeof items==='string')try{items=JSON.parse(items);}catch(e){items=[];}
+      const card=document.createElement('div');card.className='order-card'+(o.status==='ready'?' ready':'');
+      const head=document.createElement('div');head.className='oc-head';
+      head.innerHTML='<div><div class="oc-ref">#'+o.id+'</div><div class="oc-slot">📅 '+(o.delivery_address||'—')+'</div></div><div class="oc-timer">£'+parseFloat(o.total).toFixed(2)+'</div>';
+      const cEl=document.createElement('div');cEl.className='oc-cust';
+      cEl.innerHTML='<strong>'+o.customer_name+'</strong> · '+o.customer_mobile;
+      const ul=document.createElement('ul');ul.className='oc-items';
+      (Array.isArray(items)?items:[]).forEach(i=>{const li=document.createElement('li');li.innerHTML='<span>'+i.q+'× '+i.n+'</span><span>£'+(i.price*i.q).toFixed(2)+'</span>';ul.appendChild(li);});
+      const actions=document.createElement('div');actions.className='oc-actions';
+      if(o.status==='active'){
+        const btn=document.createElement('button');btn.className='oc-btn btn-ready';btn.textContent='Mark ready';
+        btn.onclick=()=>markOrder(o.id,'ready');actions.appendChild(btn);
+      }else{
+        const btn=document.createElement('button');btn.className='oc-btn btn-done';btn.textContent='Collected';
+        btn.onclick=()=>markOrder(o.id,'completed');actions.appendChild(btn);
+      }
+      card.appendChild(head);card.appendChild(cEl);card.appendChild(ul);card.appendChild(actions);
+      grid.appendChild(card);
+    });
+  }
+  render();stChannel=setInterval(render,8000);
+}
+
+async function markOrder(id,status){
+  const u={status};if(status==='ready')u.ready_at=new Date().toISOString();
+  await sbq('PATCH','/rest/v1/go_orders?id=eq.'+id,u);loadStation();
+}
+
+function adminTab(tab){
+  document.querySelectorAll('.an-tab').forEach((t,i)=>t.classList.toggle('on',['orders','customers','marketing'][i]===tab));
+  loadAdminTab(tab);
+}
+
+async function loadAdminTab(tab){
+  const body=document.getElementById('adminBody');body.innerHTML='<div class="st-empty">Loading…</div>';
+  if(tab==='orders'){
+    const data=await sbq('GET','/rest/v1/go_orders?venue=eq.'+VENUE+'&order=created_at.desc&limit=60&select=*',null)||[];
+    const today=new Date();today.setHours(0,0,0,0);
+    const tod=data.filter(o=>new Date(o.created_at)>=today);
+    const rev=tod.reduce((s,o)=>s+parseFloat(o.total||0),0);
+    const active=data.filter(o=>o.status==='active').length;
+    body.innerHTML='<div class="stat-grid"><div class="stat-card"><div class="sc-val">£'+rev.toFixed(2)+'</div><div class="sc-lbl">Revenue today</div></div><div class="stat-card"><div class="sc-val">'+tod.length+'</div><div class="sc-lbl">Orders today</div></div><div class="stat-card"><div class="sc-val">'+active+'</div><div class="sc-lbl">Active orders</div></div><div class="stat-card"><div class="sc-val">'+data.length+'</div><div class="sc-lbl">Total orders</div></div></div>';
+    if(!data.length){body.innerHTML+='<div class="st-empty">No orders yet</div>';return;}
+    data.forEach(o=>{
+      let items=o.items;if(typeof items==='string')try{items=JSON.parse(items);}catch(e){items=[];}
+      const div=document.createElement('div');div.className='order-hist-item';
+      const t=new Date(o.created_at).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
+      div.innerHTML='<div class="oh-head"><div class="oh-ref">#'+o.id+' — '+o.customer_name+'</div><div class="oh-time">'+t+'</div></div><div class="oh-detail">'+(Array.isArray(items)?items:[]).map(i=>i.q+'× '+i.n).join(', ')+'</div><div class="oh-detail">£'+parseFloat(o.total).toFixed(2)+(o.delivery_address?' · Slot: '+o.delivery_address:'')+'</div><div class="oh-tags"><span class="oh-tag '+(o.status==='completed'?'completed':'active')+'">'+o.status+'</span></div>';
+      body.appendChild(div);
+    });
+  }else if(tab==='customers'){
+    const data=await sbq('GET','/rest/v1/go_orders?venue=eq.'+VENUE+'&select=customer_name,customer_mobile,customer_email,marketing_opt_in,created_at&order=created_at.desc',null)||[];
+    const seen=new Set(),custs=[];
+    data.forEach(o=>{if(!seen.has(o.customer_mobile)){seen.add(o.customer_mobile);custs.push(o);}});
+    const opted=custs.filter(c=>c.marketing_opt_in).length;
+    body.innerHTML='<div class="stat-grid"><div class="stat-card"><div class="sc-val">'+custs.length+'</div><div class="sc-lbl">Total customers</div></div><div class="stat-card"><div class="sc-val">'+opted+'</div><div class="sc-lbl">Marketing opt-in</div></div></div>';
+    if(!custs.length){body.innerHTML+='<div class="st-empty">No customers yet</div>';return;}
+    custs.forEach(c=>{
+      const div=document.createElement('div');div.className='cust-item';
+      div.innerHTML='<div class="ci-name">'+c.customer_name+'</div><div class="ci-detail">'+c.customer_mobile+(c.customer_email?' · '+c.customer_email:'')+'</div>'+(c.marketing_opt_in?'<div class="ci-opt">📣 Opted in</div>':'');
+      body.appendChild(div);
+    });
+  }else{
+    body.innerHTML='<div class="mktg-locked"><div class="mktg-icon">📣</div><div class="mktg-title">Customer Marketing</div><div class="mktg-desc">Send seasonal deals, new arrivals, and special cuts directly to your opted-in customers. Drive repeat orders with targeted SMS campaigns.</div><div class="mktg-badge">✨ Coming Soon</div></div>';
+  }
+}
+
+// INIT
+buildDates();
+(function(){
+  const standalone=window.matchMedia('(display-mode: standalone)').matches||!!window.navigator.standalone;
+  if(standalone)showCustomer();else setScreen('roleScreen');
+})();
+</script>
+</body>
+</html>
